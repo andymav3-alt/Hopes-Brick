@@ -1,0 +1,107 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  code      String   @unique
+  role      Role
+  createdAt DateTime @default(now())
+}
+
+enum Role {
+  DIRECTEUR_GENERAL
+  GERANT
+  CHEF_CHANTIER
+}
+
+model Product {
+  id        String          @id @default(cuid())
+  name      String          @unique
+  stock     Int             @default(0)
+  sales     Sale[]
+  movements StockMovement[]
+}
+
+model Sale {
+  id        String   @id @default(cuid())
+  amount    Float
+  quantity  Int
+  productId String
+  product   Product  @relation(fields: [productId], references: [id])
+  date      DateTime @default(now())
+  createdBy String
+}
+
+model Expense {
+  id          String          @id @default(cuid())
+  amount      Float
+  category    ExpenseCategory
+  description String
+  date        DateTime        @default(now())
+  createdBy   String
+}
+
+enum ExpenseCategory {
+  MATERIEL
+  MATERIAUX
+  MAINTENANCE
+  TRANSPORT
+  SALAIRES
+}
+
+model Debt {
+  id            String        @id @default(cuid())
+  initialAmount Float
+  remaining     Float
+  source        String
+  createdAt     DateTime      @default(now())
+  payments      DebtPayment[]
+}
+
+model DebtPayment {
+  id     String   @id @default(cuid())
+  amount Float
+  debtId String
+  debt   Debt     @relation(fields: [debtId], references: [id])
+  date   DateTime @default(now())
+}
+
+model StockMovement {
+  id        String       @id @default(cuid())
+  productId String
+  product   Product      @relation(fields: [productId], references: [id])
+  type      MovementType
+  quantity  Int
+  reason    String
+  date      DateTime     @default(now())
+}
+
+enum MovementType {
+  IN
+  OUT
+}
+
+model CementStock {
+  id        String @id @default(cuid())
+  purchased Int    @default(0)
+  used      Int    @default(0)
+}
+model DailyReport {
+  id        String   @id @default(cuid())
+  date      DateTime @default(now())
+  dayKey    String   // format YYYY-MM-DD pour identifier le jour
+  role      Role
+  userId    String
+  userName  String
+  content   Json     // snapshot des données du jour
+  createdAt DateTime @default(now())
+
+  @@unique([dayKey, role])
+}
