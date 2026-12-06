@@ -41,6 +41,8 @@ export type ExpenseMinAggregateOutputType = {
   description: string | null
   date: Date | null
   createdBy: string | null
+  receiptUrl: string | null
+  receiptName: string | null
 }
 
 export type ExpenseMaxAggregateOutputType = {
@@ -50,6 +52,8 @@ export type ExpenseMaxAggregateOutputType = {
   description: string | null
   date: Date | null
   createdBy: string | null
+  receiptUrl: string | null
+  receiptName: string | null
 }
 
 export type ExpenseCountAggregateOutputType = {
@@ -59,6 +63,8 @@ export type ExpenseCountAggregateOutputType = {
   description: number
   date: number
   createdBy: number
+  receiptUrl: number
+  receiptName: number
   _all: number
 }
 
@@ -78,6 +84,8 @@ export type ExpenseMinAggregateInputType = {
   description?: true
   date?: true
   createdBy?: true
+  receiptUrl?: true
+  receiptName?: true
 }
 
 export type ExpenseMaxAggregateInputType = {
@@ -87,6 +95,8 @@ export type ExpenseMaxAggregateInputType = {
   description?: true
   date?: true
   createdBy?: true
+  receiptUrl?: true
+  receiptName?: true
 }
 
 export type ExpenseCountAggregateInputType = {
@@ -96,6 +106,8 @@ export type ExpenseCountAggregateInputType = {
   description?: true
   date?: true
   createdBy?: true
+  receiptUrl?: true
+  receiptName?: true
   _all?: true
 }
 
@@ -192,6 +204,8 @@ export type ExpenseGroupByOutputType = {
   description: string
   date: Date
   createdBy: string
+  receiptUrl: string | null
+  receiptName: string | null
   _count: ExpenseCountAggregateOutputType | null
   _avg: ExpenseAvgAggregateOutputType | null
   _sum: ExpenseSumAggregateOutputType | null
@@ -224,6 +238,8 @@ export type ExpenseWhereInput = {
   description?: Prisma.StringFilter<"Expense"> | string
   date?: Prisma.DateTimeFilter<"Expense"> | Date | string
   createdBy?: Prisma.StringFilter<"Expense"> | string
+  receiptUrl?: Prisma.StringNullableFilter<"Expense"> | string | null
+  receiptName?: Prisma.StringNullableFilter<"Expense"> | string | null
 }
 
 export type ExpenseOrderByWithRelationInput = {
@@ -233,6 +249,8 @@ export type ExpenseOrderByWithRelationInput = {
   description?: Prisma.SortOrder
   date?: Prisma.SortOrder
   createdBy?: Prisma.SortOrder
+  receiptUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  receiptName?: Prisma.SortOrderInput | Prisma.SortOrder
 }
 
 export type ExpenseWhereUniqueInput = Prisma.AtLeast<{
@@ -245,6 +263,8 @@ export type ExpenseWhereUniqueInput = Prisma.AtLeast<{
   description?: Prisma.StringFilter<"Expense"> | string
   date?: Prisma.DateTimeFilter<"Expense"> | Date | string
   createdBy?: Prisma.StringFilter<"Expense"> | string
+  receiptUrl?: Prisma.StringNullableFilter<"Expense"> | string | null
+  receiptName?: Prisma.StringNullableFilter<"Expense"> | string | null
 }, "id">
 
 export type ExpenseOrderByWithAggregationInput = {
@@ -254,6 +274,8 @@ export type ExpenseOrderByWithAggregationInput = {
   description?: Prisma.SortOrder
   date?: Prisma.SortOrder
   createdBy?: Prisma.SortOrder
+  receiptUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  receiptName?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ExpenseCountOrderByAggregateInput
   _avg?: Prisma.ExpenseAvgOrderByAggregateInput
   _max?: Prisma.ExpenseMaxOrderByAggregateInput
@@ -271,6 +293,8 @@ export type ExpenseScalarWhereWithAggregatesInput = {
   description?: Prisma.StringWithAggregatesFilter<"Expense"> | string
   date?: Prisma.DateTimeWithAggregatesFilter<"Expense"> | Date | string
   createdBy?: Prisma.StringWithAggregatesFilter<"Expense"> | string
+  receiptUrl?: Prisma.StringNullableWithAggregatesFilter<"Expense"> | string | null
+  receiptName?: Prisma.StringNullableWithAggregatesFilter<"Expense"> | string | null
 }
 
 export type ExpenseCreateInput = {
@@ -280,6 +304,8 @@ export type ExpenseCreateInput = {
   description: string
   date?: Date | string
   createdBy: string
+  receiptUrl?: string | null
+  receiptName?: string | null
 }
 
 export type ExpenseUncheckedCreateInput = {
@@ -289,6 +315,8 @@ export type ExpenseUncheckedCreateInput = {
   description: string
   date?: Date | string
   createdBy: string
+  receiptUrl?: string | null
+  receiptName?: string | null
 }
 
 export type ExpenseUpdateInput = {
@@ -298,6 +326,8 @@ export type ExpenseUpdateInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.StringFieldUpdateOperationsInput | string
+  receiptUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ExpenseUncheckedUpdateInput = {
@@ -307,6 +337,8 @@ export type ExpenseUncheckedUpdateInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.StringFieldUpdateOperationsInput | string
+  receiptUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ExpenseCreateManyInput = {
@@ -316,6 +348,8 @@ export type ExpenseCreateManyInput = {
   description: string
   date?: Date | string
   createdBy: string
+  receiptUrl?: string | null
+  receiptName?: string | null
 }
 
 export type ExpenseUpdateManyMutationInput = {
@@ -325,6 +359,8 @@ export type ExpenseUpdateManyMutationInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.StringFieldUpdateOperationsInput | string
+  receiptUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ExpenseUncheckedUpdateManyInput = {
@@ -334,6 +370,8 @@ export type ExpenseUncheckedUpdateManyInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.StringFieldUpdateOperationsInput | string
+  receiptUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ExpenseCountOrderByAggregateInput = {
@@ -343,6 +381,8 @@ export type ExpenseCountOrderByAggregateInput = {
   description?: Prisma.SortOrder
   date?: Prisma.SortOrder
   createdBy?: Prisma.SortOrder
+  receiptUrl?: Prisma.SortOrder
+  receiptName?: Prisma.SortOrder
 }
 
 export type ExpenseAvgOrderByAggregateInput = {
@@ -356,6 +396,8 @@ export type ExpenseMaxOrderByAggregateInput = {
   description?: Prisma.SortOrder
   date?: Prisma.SortOrder
   createdBy?: Prisma.SortOrder
+  receiptUrl?: Prisma.SortOrder
+  receiptName?: Prisma.SortOrder
 }
 
 export type ExpenseMinOrderByAggregateInput = {
@@ -365,6 +407,8 @@ export type ExpenseMinOrderByAggregateInput = {
   description?: Prisma.SortOrder
   date?: Prisma.SortOrder
   createdBy?: Prisma.SortOrder
+  receiptUrl?: Prisma.SortOrder
+  receiptName?: Prisma.SortOrder
 }
 
 export type ExpenseSumOrderByAggregateInput = {
@@ -373,6 +417,10 @@ export type ExpenseSumOrderByAggregateInput = {
 
 export type EnumExpenseCategoryFieldUpdateOperationsInput = {
   set?: $Enums.ExpenseCategory
+}
+
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
 }
 
 
@@ -384,6 +432,8 @@ export type ExpenseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   description?: boolean
   date?: boolean
   createdBy?: boolean
+  receiptUrl?: boolean
+  receiptName?: boolean
 }, ExtArgs["result"]["expense"]>
 
 export type ExpenseSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -393,6 +443,8 @@ export type ExpenseSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   description?: boolean
   date?: boolean
   createdBy?: boolean
+  receiptUrl?: boolean
+  receiptName?: boolean
 }, ExtArgs["result"]["expense"]>
 
 export type ExpenseSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -402,6 +454,8 @@ export type ExpenseSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   description?: boolean
   date?: boolean
   createdBy?: boolean
+  receiptUrl?: boolean
+  receiptName?: boolean
 }, ExtArgs["result"]["expense"]>
 
 export type ExpenseSelectScalar = {
@@ -411,9 +465,11 @@ export type ExpenseSelectScalar = {
   description?: boolean
   date?: boolean
   createdBy?: boolean
+  receiptUrl?: boolean
+  receiptName?: boolean
 }
 
-export type ExpenseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "amount" | "category" | "description" | "date" | "createdBy", ExtArgs["result"]["expense"]>
+export type ExpenseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "amount" | "category" | "description" | "date" | "createdBy" | "receiptUrl" | "receiptName", ExtArgs["result"]["expense"]>
 
 export type $ExpensePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Expense"
@@ -425,6 +481,8 @@ export type $ExpensePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     description: string
     date: Date
     createdBy: string
+    receiptUrl: string | null
+    receiptName: string | null
   }, ExtArgs["result"]["expense"]>
   composites: {}
 }
@@ -854,6 +912,8 @@ export interface ExpenseFieldRefs {
   readonly description: Prisma.FieldRef<"Expense", 'String'>
   readonly date: Prisma.FieldRef<"Expense", 'DateTime'>
   readonly createdBy: Prisma.FieldRef<"Expense", 'String'>
+  readonly receiptUrl: Prisma.FieldRef<"Expense", 'String'>
+  readonly receiptName: Prisma.FieldRef<"Expense", 'String'>
 }
     
 

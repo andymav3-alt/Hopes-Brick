@@ -15,7 +15,7 @@ const ROLE_LINKS: Record<string, { href: string; label: string; icon: string }[]
     { href: '/entrees', label: 'Entrées', icon: '💰' },
     { href: '/dettes', label: 'Dettes', icon: '💳' },
     { href: '/utilisateurs', label: 'Utilisateurs', icon: '👤' },
-    { href: '/stock', label: 'Stock', icon: '📦' },
+    { href: '/recus', label: 'Justificatifs', icon: '🧾' },
     { href: '/rapports', label: 'Rapports', icon: '📄' },
   ],
   GERANT: [

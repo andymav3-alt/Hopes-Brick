@@ -46,6 +46,8 @@ model Expense {
   description String
   date        DateTime        @default(now())
   createdBy   String
+   receiptUrl  String?         
+  receiptName String?         
 }
 
 enum ExpenseCategory {

@@ -1168,7 +1168,9 @@ export const ExpenseScalarFieldEnum = {
   category: 'category',
   description: 'description',
   date: 'date',
-  createdBy: 'createdBy'
+  createdBy: 'createdBy',
+  receiptUrl: 'receiptUrl',
+  receiptName: 'receiptName'
 } as const
 
 export type ExpenseScalarFieldEnum = (typeof ExpenseScalarFieldEnum)[keyof typeof ExpenseScalarFieldEnum]
@@ -1251,6 +1253,14 @@ export const QueryMode = {
 } as const
 
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
 
 export const JsonNullValueFilter = {

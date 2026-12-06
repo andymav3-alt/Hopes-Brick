@@ -8,6 +8,7 @@ const ROLE_ROUTES: Record<string, string[]> = {
   '/dettes': ['DIRECTEUR_GENERAL', 'GERANT',], // tous peuvent voir, seul DG paie
   '/utilisateurs': ['DIRECTEUR_GENERAL'],
   '/rapports': ['DIRECTEUR_GENERAL'],
+  '/recus': ['DIRECTEUR_GENERAL'],
 }
 
 // Routes publiques (pas besoin d'être connecté)
