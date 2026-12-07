@@ -9,6 +9,7 @@ const ROLE_ROUTES: Record<string, string[]> = {
   '/utilisateurs': ['DIRECTEUR_GENERAL'],
   '/rapports': ['DIRECTEUR_GENERAL'],
   '/recus': ['DIRECTEUR_GENERAL'],
+  '/statistiques': ['DIRECTEUR_GENERAL', 'GERANT', 'CHEF_CHANTIER'],
 }
 
 // Routes publiques (pas besoin d'être connecté)

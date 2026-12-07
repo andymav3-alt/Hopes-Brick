@@ -59,6 +59,7 @@ export const ModelName = {
   DebtPayment: 'DebtPayment',
   StockMovement: 'StockMovement',
   CementStock: 'CementStock',
+  CementMovement: 'CementMovement',
   DailyReport: 'DailyReport'
 } as const
 
@@ -164,6 +165,18 @@ export const CementStockScalarFieldEnum = {
 } as const
 
 export type CementStockScalarFieldEnum = (typeof CementStockScalarFieldEnum)[keyof typeof CementStockScalarFieldEnum]
+
+
+export const CementMovementScalarFieldEnum = {
+  id: 'id',
+  type: 'type',
+  quantity: 'quantity',
+  reason: 'reason',
+  date: 'date',
+  createdBy: 'createdBy'
+} as const
+
+export type CementMovementScalarFieldEnum = (typeof CementMovementScalarFieldEnum)[keyof typeof CementMovementScalarFieldEnum]
 
 
 export const DailyReportScalarFieldEnum = {

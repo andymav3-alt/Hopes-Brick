@@ -82,6 +82,11 @@ export type StockMovement = Prisma.StockMovementModel
  */
 export type CementStock = Prisma.CementStockModel
 /**
+ * Model CementMovement
+ * 
+ */
+export type CementMovement = Prisma.CementMovementModel
+/**
  * Model DailyReport
  * 
  */

@@ -8,6 +8,8 @@ const CATEGORIES = [
   { value: 'MAINTENANCE', label: 'Maintenance', icon: '🛠️' },
   { value: 'TRANSPORT', label: 'Transport', icon: '🚚' },
   { value: 'SALAIRES', label: 'Salaires', icon: '👷' },
+  { value: 'RATION_ALIMENTAIRE', label: 'Ration alimentaire', icon: '🍲' },
+  { value: 'LOGISTIQUE', label: 'Logistique', icon: '📦' },
 ]
 
 export default function DepensesPage() {
@@ -18,6 +20,8 @@ export default function DepensesPage() {
   const [receiptPreview, setReceiptPreview] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
+  const [submitting, setSubmitting] = useState(false)
+  const [submitted, setSubmitted] = useState(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
@@ -72,6 +76,25 @@ export default function DepensesPage() {
       setLoading(false)
     }
   }
+
+  async function handleSubmitReport() {
+  if (!confirm('Soumettre le rapport journalier ? Vous ne pourrez plus modifier les données d\'aujourd\'hui.')) return
+  setSubmitting(true)
+  try {
+    const res = await fetch('/api/reports/submit', { method: 'POST' })
+    const data = await res.json()
+    if (!res.ok) {
+      setMessage({ type: 'error', text: data.error })
+    } else {
+      setSubmitted(true)
+      setMessage({ type: 'success', text: 'Rapport journalier soumis ✅ Le DG peut maintenant le télécharger.' })
+    }
+  } catch {
+    setMessage({ type: 'error', text: 'Erreur réseau' })
+  } finally {
+    setSubmitting(false)
+  }
+}
 
   return (
     <div className="min-h-screen bg-gray-50 p-4 md:p-8">
@@ -213,6 +236,26 @@ export default function DepensesPage() {
             {loading ? 'Enregistrement...' : '💾 Enregistrer la dépense'}
           </button>
         </form>
+        {/* Rapport journalier */}
+<div className="mt-6 bg-gradient-to-r from-green-700 to-orange-600 rounded-2xl p-6 text-white">
+  <h2 className="text-lg font-bold mb-2">📤 Rapport journalier</h2>
+  <p className="text-sm opacity-90 mb-4">
+    Une fois votre travail terminé, soumettez le rapport pour que le DG puisse le consulter et le télécharger en PDF.
+  </p>
+  {submitted ? (
+    <div className="bg-white/20 p-4 rounded-xl font-semibold">
+      ✅ Rapport soumis aujourd&apos;hui
+    </div>
+  ) : (
+    <button
+      onClick={handleSubmitReport}
+      disabled={submitting}
+      className="bg-white text-green-700 px-6 py-3 rounded-xl font-bold hover:bg-gray-100 disabled:opacity-50 transition"
+    >
+      {submitting ? 'Envoi...' : '📤 Soumettre le rapport journalier'}
+    </button>
+  )}
+</div>
       </div>
     </div>
   )

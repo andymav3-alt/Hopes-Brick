@@ -56,6 +56,8 @@ enum ExpenseCategory {
   MAINTENANCE
   TRANSPORT
   SALAIRES
+  RATION_ALIMENTAIRE
+  LOGISTIQUE
 }
 
 model Debt {
@@ -94,6 +96,14 @@ model CementStock {
   id        String @id @default(cuid())
   purchased Int    @default(0)
   used      Int    @default(0)
+}
+model CementMovement {
+  id        String       @id @default(cuid())
+  type      MovementType
+  quantity  Int
+  reason    String?
+  date      DateTime     @default(now())
+  createdBy String?
 }
 model DailyReport {
   id        String   @id @default(cuid())

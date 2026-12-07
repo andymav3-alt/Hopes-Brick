@@ -11,21 +11,27 @@ type User = {
 
 const ROLE_LINKS: Record<string, { href: string; label: string; icon: string }[]> = {
   DIRECTEUR_GENERAL: [
-    { href: '/dashboard', label: 'Dashboard', icon: '📊' },
-    { href: '/entrees', label: 'Entrées', icon: '💰' },
-    { href: '/dettes', label: 'Dettes', icon: '💳' },
-    { href: '/utilisateurs', label: 'Utilisateurs', icon: '👤' },
-    { href: '/recus', label: 'Justificatifs', icon: '🧾' },
-    { href: '/rapports', label: 'Rapports', icon: '📄' },
-  ],
-  GERANT: [
-    { href: '/dashboard', label: 'Dashboard', icon: '📊' },
-    { href: '/depenses', label: 'Dépenses', icon: '💸' },
-  ],
-  CHEF_CHANTIER: [
-    { href: '/dashboard', label: 'Dashboard', icon: '📊' },
-    { href: '/stock', label: 'Stock', icon: '📦' },
-  ],
+  { href: '/dashboard', label: 'Dashboard', icon: '📊' },
+  { href: '/statistiques', label: 'Statistiques', icon: '📈' },  // 👈
+  { href: '/entrees', label: 'Entrées', icon: '💰' },
+  { href: '/dettes', label: 'Dettes', icon: '💳' },
+  { href: '/recus', label: 'Justificatifs', icon: '🧾' },
+  { href: '/rapports', label: 'Rapports', icon: '📄' },
+  { href: '/utilisateurs', label: 'Utilisateurs', icon: '👤' },
+  { href: '/stock', label: 'Stock', icon: '📦' },
+],
+GERANT: [
+  { href: '/dashboard', label: 'Dashboard', icon: '📊' },
+  { href: '/statistiques', label: 'Statistiques', icon: '📈' },
+  { href: '/dettes', label: 'Dettes', icon: '💳' },
+  { href: '/depenses', label: 'Dépenses', icon: '💸' },
+  { href: '/recus', label: 'Justificatifs', icon: '🧾' },
+],
+CHEF_CHANTIER: [
+  { href: '/dashboard', label: 'Dashboard', icon: '📊' },
+  { href: '/statistiques', label: 'Statistiques', icon: '📈' },  // 👈
+  { href: '/stock', label: 'Stock', icon: '📦' },
+],
 }
 
 const ROLE_LABELS: Record<string, string> = {

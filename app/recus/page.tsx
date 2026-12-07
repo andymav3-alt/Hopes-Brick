@@ -18,6 +18,8 @@ const CATEGORY_LABELS: Record<string, string> = {
   MAINTENANCE: 'Maintenance',
   TRANSPORT: 'Transport',
   SALAIRES: 'Salaires',
+  RATION_ALIMENTAIRE: 'Ration alimentaire',
+  LOGISTIQUE: 'Logistique',
 }
 
 export default function RecusPage() {

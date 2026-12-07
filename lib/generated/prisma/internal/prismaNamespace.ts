@@ -405,6 +405,7 @@ export const ModelName = {
   DebtPayment: 'DebtPayment',
   StockMovement: 'StockMovement',
   CementStock: 'CementStock',
+  CementMovement: 'CementMovement',
   DailyReport: 'DailyReport'
 } as const
 
@@ -421,7 +422,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "product" | "sale" | "expense" | "debt" | "debtPayment" | "stockMovement" | "cementStock" | "dailyReport"
+    modelProps: "user" | "product" | "sale" | "expense" | "debt" | "debtPayment" | "stockMovement" | "cementStock" | "cementMovement" | "dailyReport"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1017,6 +1018,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    CementMovement: {
+      payload: Prisma.$CementMovementPayload<ExtArgs>
+      fields: Prisma.CementMovementFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CementMovementFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CementMovementPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CementMovementFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CementMovementPayload>
+        }
+        findFirst: {
+          args: Prisma.CementMovementFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CementMovementPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CementMovementFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CementMovementPayload>
+        }
+        findMany: {
+          args: Prisma.CementMovementFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CementMovementPayload>[]
+        }
+        create: {
+          args: Prisma.CementMovementCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CementMovementPayload>
+        }
+        createMany: {
+          args: Prisma.CementMovementCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CementMovementCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CementMovementPayload>[]
+        }
+        delete: {
+          args: Prisma.CementMovementDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CementMovementPayload>
+        }
+        update: {
+          args: Prisma.CementMovementUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CementMovementPayload>
+        }
+        deleteMany: {
+          args: Prisma.CementMovementDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CementMovementUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CementMovementUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CementMovementPayload>[]
+        }
+        upsert: {
+          args: Prisma.CementMovementUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CementMovementPayload>
+        }
+        aggregate: {
+          args: Prisma.CementMovementAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCementMovement>
+        }
+        groupBy: {
+          args: Prisma.CementMovementGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CementMovementGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CementMovementCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CementMovementCountAggregateOutputType> | number
+        }
+      }
+    }
     DailyReport: {
       payload: Prisma.$DailyReportPayload<ExtArgs>
       fields: Prisma.DailyReportFieldRefs
@@ -1216,6 +1291,18 @@ export const CementStockScalarFieldEnum = {
 } as const
 
 export type CementStockScalarFieldEnum = (typeof CementStockScalarFieldEnum)[keyof typeof CementStockScalarFieldEnum]
+
+
+export const CementMovementScalarFieldEnum = {
+  id: 'id',
+  type: 'type',
+  quantity: 'quantity',
+  reason: 'reason',
+  date: 'date',
+  createdBy: 'createdBy'
+} as const
+
+export type CementMovementScalarFieldEnum = (typeof CementMovementScalarFieldEnum)[keyof typeof CementMovementScalarFieldEnum]
 
 
 export const DailyReportScalarFieldEnum = {
@@ -1548,6 +1635,7 @@ export type GlobalOmitConfig = {
   debtPayment?: Prisma.DebtPaymentOmit
   stockMovement?: Prisma.StockMovementOmit
   cementStock?: Prisma.CementStockOmit
+  cementMovement?: Prisma.CementMovementOmit
   dailyReport?: Prisma.DailyReportOmit
 }
 

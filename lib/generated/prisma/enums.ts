@@ -23,7 +23,9 @@ export const ExpenseCategory = {
   MATERIAUX: 'MATERIAUX',
   MAINTENANCE: 'MAINTENANCE',
   TRANSPORT: 'TRANSPORT',
-  SALAIRES: 'SALAIRES'
+  SALAIRES: 'SALAIRES',
+  RATION_ALIMENTAIRE: 'RATION_ALIMENTAIRE',
+  LOGISTIQUE: 'LOGISTIQUE'
 } as const
 
 export type ExpenseCategory = (typeof ExpenseCategory)[keyof typeof ExpenseCategory]
